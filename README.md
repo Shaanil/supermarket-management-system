@@ -1,223 +1,133 @@
-# 🛒 QuickMart — Web-Based Supermarket Ordering System
+# QuickMart
 
-## 📌 Overview
+QuickMart is a web-based supermarket ordering and operations system developed as an academic group project for the Software Engineering (SE2030) module at the Sri Lanka Institute of Information Technology (SLIIT).
 
-QuickMart is a web-based supermarket ordering system developed as part of the **Software Engineering (SE2030)** module for the **B.Sc. (Hons) in Information Technology** degree at the **Sri Lanka Institute of Information Technology (SLIIT)**.
+The application provides an online shopping flow for customers and separate operational dashboards for administration, inventory, payments, marketing, and delivery management.
 
-The system digitizes supermarket operations by enabling customers to shop online while providing separate management dashboards for administrators, inventory staff, marketers, payment handlers, and delivery coordinators.
+## Features
 
----
+- Customer registration and login
+- Product browsing, cart management, wishlist management, and checkout
+- Order history, order receipts, and order-status tracking
+- Inventory product management and stock reporting
+- User and role management through the administration dashboard
+- Payment workflow for card, PayPal, and cash on delivery
+- Payment strategy selection using the Strategy design pattern
+- Promotion creation, editing, deletion, and reporting
+- Driver management, order assignment, delivery-status updates, and delivery reporting
+- Thymeleaf server-rendered dashboards with a responsive HTML/CSS interface
 
-## ⚙️ What the Project Does
+## Technology
 
-QuickMart is a full-stack web application built using Spring Boot that simulates a real-world e-commerce supermarket system.
-
-### 👤 Customer Features
-- User registration and login
-- Product browsing and search
-- Add products to cart
-- Manage quantities and view totals
-- Place orders and view order history
-- Track order status
-
-### 🧑‍💼 Admin Features
-- Manage users and roles
-- Role-based access control
-- View system dashboard
-
-### 📦 Inventory Management
-- Add, update, and delete products
-- Monitor stock levels
-- Handle product availability
-- Manage inventory data
-
-### 💳 Payment System
-- Supports Card, PayPal, and Cash on Delivery (COD)
-- Secure payment processing using strategy-based design
-- Transaction tracking and logging
-
-### 🚚 Delivery Management
-- Assign drivers to orders
-- Track delivery status
-- Update dispatch and delivery progress
-
-### 📢 Marketing Management
-- Create and manage promotions
-- Schedule discount campaigns
-- Display promotional content dynamically
-
----
-
-## 💡 Why the Project is Useful
-
-QuickMart demonstrates how a complete e-commerce system can be built using modern software engineering principles.
-
-### 👤 Benefits for Users
-- Convenient online shopping experience
-- Real-time product availability
-- Secure payment options
-- Easy order tracking
-
-### 🏪 Benefits for Businesses
-- Centralized supermarket management system
-- Improved inventory control
-- Reduced manual workload and errors
-- Better customer engagement through promotions
-- Efficient delivery coordination
-- Secure role-based system access
-
-### 🎓 Academic Value
-- Demonstrates real-world software engineering practices
-- Implements layered architecture (Controller, Service, Repository)
-- Uses design patterns (Strategy Pattern for payments)
-- Applies Spring Boot and Spring Security concepts
-
----
-
-## 🚀 Tech Stack
-
-### Frontend
-- HTML
-- CSS
-- JavaScript
+- Java 21
+- Spring Boot 3.5.6
+- Spring MVC and Spring Data JPA
 - Thymeleaf
-
-### Backend
-- Java
-- Spring Boot
-- Spring Security
-
-### Database
 - MySQL
+- Maven Wrapper
+- HTML, CSS, and JavaScript
 
-### Architecture
-- MVC (Model-View-Controller)
-- Layered Architecture
+The code follows a conventional layered structure:
 
----
+```text
+src/main/java/g115/quickmart/
+├── Controller/   HTTP request handling and page routing
+├── Model/        JPA entity classes
+├── Repo/         Spring Data repositories
+├── Service/      Application services
+└── Strategy/     Payment strategy implementations
+```
 
-## 🏁 Getting Started
+## Requirements
 
-### 📋 Prerequisites
-- Java JDK 17+
-- Maven
-- MySQL Server
+- JDK 21 or newer
+- MySQL 8 or compatible MySQL server
 - Git
 
----
+Maven does not need to be installed because the repository includes the Maven Wrapper.
 
-### 📥 Installation Steps
+## Run locally
 
-Clone the repository:
+1. Clone the repository and enter the project directory:
+
+   ```bash
+   git clone https://github.com/Shaanil/supermarket-management-system.git
+   cd supermarket-management-system
+   ```
+
+2. Create the database in MySQL:
+
+   ```sql
+   CREATE DATABASE `G115.QuickMart`;
+   ```
+
+3. Configure the database connection. The application reads these environment variables:
+
+   ```bash
+   export DB_URL='jdbc:mysql://localhost:3306/G115.QuickMart'
+   export DB_USERNAME='root'
+   export DB_PASSWORD='your_mysql_password'
+   ```
+
+   The URL and username have local defaults; `DB_PASSWORD` should be set for any MySQL installation that requires a password. Database schema updates are enabled with `spring.jpa.hibernate.ddl-auto=update`.
+
+4. Start the application:
+
+   ```bash
+   ./mvnw spring-boot:run
+   ```
+
+5. Open [http://localhost:8080](http://localhost:8080) in a browser.
+
+To run the automated tests:
+
 ```bash
-git clone https://github.com/your-username/QuickMart.git
+./mvnw test
 ```
 
-Navigate to the project directory:
-```bash
-cd QuickMart
-```
+## Main routes
 
----
+| Area | Route |
+| --- | --- |
+| Welcome page | `/` |
+| Login | `/login` |
+| Registration | `/register` |
+| Customer dashboard | `/customer/dashboard` |
+| Customer orders | `/customer/orders` |
+| Inventory dashboard | `/inventory/dashboard` |
+| Admin dashboard | `/admin/dashboard` |
+| Payment dashboard | `/payment/dashboard` |
+| Marketing dashboard | `/marketing/dashboard` |
+| Delivery dashboard | `/delivery/dashboard` |
 
-### 🛠️ Database Setup
+## Project documentation
 
-Create a MySQL database:
-```sql
-CREATE DATABASE quickmart;
-```
+The [`Documentation`](Documentation) directory contains the project deliverables:
 
-Configure database connection in:
-```
-src/main/resources/application.properties
-```
+- [Proposal report](Documentation/Proposal_Report_B6G2-05.pdf)
+- [Proposal presentation](Documentation/Proposal%20Presentation.pptx)
+- [Design document](Documentation/2025-Y2-S1-MLB-B6G2-05-Design%20Document.pdf)
+- [Final report](Documentation/SE%20Final%20Report%20%281%29.pdf)
+- [EER diagram](Documentation/2025-Y2-S1-MLB-B6G2-05_EER%20Diagram.pdf)
+- [Use-case diagram](Documentation/2025-Y2-S1-MLB-B6G2-05_UseCase.pdf)
+- [Sequence diagrams](Documentation/2025-Y2-S1-MLB-B6G2_05_Sequence.pdf)
+- [Additional project report](Documentation/2025-Y2-S1-MLB-B6G2-05.pdf)
 
-Example:
-```properties
-spring.datasource.url=jdbc:mysql://localhost:3306/quickmart
-spring.datasource.username=root
-spring.datasource.password=your_password
-spring.jpa.hibernate.ddl-auto=update
-```
+## Team
 
----
+This project was developed by Group B6G2-05:
 
-### ▶️ Run the Application
+- J.G.H. Jayalath — User management and authentication
+- S.A.W. Fernando — Customer portal and cart system
+- B.M.B.S. Alahakoon — Inventory management and stock control
+- N. Thahani — Marketing and promotions
+- M.G.M. Sanvidu — Payment gateway integration
+- P.A.S. Dinod — Delivery management system
 
-Build the project:
-```bash
-mvn clean install
-```
+## Academic project notice
 
-Run the application:
-```bash
-mvn spring-boot:run
-```
+QuickMart is an academic project created for learning and assessment. It is not presented as a production-ready e-commerce platform. Payment providers are represented by application strategies; no live payment credentials or external payment gateway integration are included.
 
-Open in browser:
-```
-http://localhost:8080
-```
+## Repository status
 
----
-
-## 📁 Project Structure
-
-```
-QuickMart/
-├── src/
-│   ├── main/
-│   │   ├── java/g115/quickmart/
-│   │   │   ├── Controller/   # Handles HTTP requests
-│   │   │   ├── Model/        # Entity classes
-│   │   │   ├── Repo/         # Database repositories
-│   │   │   ├── Service/      # Business logic
-│   │   │   ├── Strategy/     # Payment strategy pattern
-│   │   │   └── QuickMartApplication.java
-│   │   ├── resources/
-│   │   │   ├── static/       # Images and static files
-│   │   │   ├── templates/    # HTML views (Thymeleaf)
-│   │   │   └── application.properties
-│   └── test/
-│       └── java/
-│
-├── pom.xml
-├── mvnw
-├── mvnw.cmd
-└── README.md
-```
-
----
-
-## ❓ Getting Help
-
-If you face any issues:
-
-- Check the code and configuration files
-- Contact any project team member
-- Consult your module instructor
-
----
-
-## 👥 The Team
-
-This project was developed for the **Software Engineering (SE2030)** module at **SLIIT**.
-
-- **J.G.H. Jayalath** — Product Owner (User Management & Authentication)
-- **S.A.W. Fernando** — Scrum Master (Customer Portal & Cart System)
-- **B.M.B.S. Alahakoon** — Inventory Management & Stock Control
-- **N. Thahani** — Marketing & Promotions
-- **M.G.M. Sanvidu** — Payment Gateway Integration
-- **P.A.S. Dinod** — Delivery Management System
-
----
-
-## 📌 Project Context
-
-Developed as an academic group project for the **Software Engineering (SE2030)** module under the **B.Sc. (Hons) in Information Technology** degree at **SLIIT**.
-
----
-
-## 📌 Note
-
-This is an **academic university project** created for learning purposes. It is not intended for production deployment.
+The repository includes the application source, views, static assets, tests, Maven wrapper, and project documentation. Database credentials are intentionally supplied through environment variables and are not stored in the repository.
